@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stępniewscy – Parkiety, Renowacja, Szlifowanie | Polska & Niemcy</title>
+  <meta name="description" content="Profesjonalny montaż i renowacja parkietów, szlifowanie betonu i ścian. Piotr i Paweł Stępniewscy – od 2005 roku w Polsce i Niemczech.">
+  <link rel="canonical" href="https://www.stepniewscy.pl/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --anthracite: #1e2b3a;
+      --anthracite-dark: #141e2a;
+      --steel: #4a5568;
+      --steel-light: #718096;
+      --oak: #c8955a;
+      --oak-light: #e0b07a;
+      --white: #ffffff;
+      --off-white: #f7f5f2;
+      --light-gray: #edf0f4;
+      --text-dark: #1e2b3a;
+      --text-mid: #4a5568;
+      --radius: 8px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.10);
+      --shadow-hover: 0 8px 40px rgba(0,0,0,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text-dark);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+      background: rgba(20, 30, 42, 0.97);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+      transition: all .3s;
+    }
+
+    nav.scrolled {
+      height: 60px;
+      background: rgba(20, 30, 42, 1);
+    }
+
+    .nav-logo img {
+      height: 42px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--oak-light); }
+
+    .nav-cta {
+      background: var(--oak);
+      color: var(--white) !important;
+      padding: 8px 18px;
+      border-radius: 4px;
+      transition: background .2s !important;
+    }
+
+    .nav-cta:hover { background: var(--oak-light) !important; }
+
+    /* ── LANG SWITCHER ── */
+    .lang-switcher {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.55);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .lang-btn:hover {
+      color: var(--white);
+      border-color: rgba(255,255,255,0.4);
+    }
+
+    .lang-btn.active {
+      background: var(--oak);
+      border-color: var(--oak);
+      color: var(--white);
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      transition: all .3s;
+    }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+      width: 58px;
+      height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+      transition: transform .2s, box-shadow .2s;
+      text-decoration: none;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 28px rgba(37,211,102,0.55);
+    }
+
+    .wa-float svg { width: 30px; height: 30px; }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('images/stepniewscy_hero.webp');
+      background-size: cover;
+      background-position: center 30%;
+      filter: brightness(0.45);
+      transform: scale(1.03);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(20,30,42,0.75) 0%, rgba(30,43,58,0.4) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      padding: 140px 5% 80px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(200,149,90,0.25);
+      border: 1px solid rgba(200,149,90,0.6);
+      color: var(--oak-light);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 3px;
+      margin-bottom: 24px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h1 span { color: var(--oak-light); }
+
+    .hero-content p {
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      color: rgba(255,255,255,0.82);
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 560px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--oak);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 15px 30px;
+      border-radius: var(--radius);
+      transition: background .2s, transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 18px rgba(200,149,90,0.4);
+    }
+
+    .btn-primary:hover {
+      background: var(--oak-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(200,149,90,0.5);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      border: 2px solid rgba(255,255,255,0.5);
+      transition: all .2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* ── SECTIONS COMMON ── */
+    section { padding: 90px 5%; }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--oak);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .section-title span { color: var(--oak); }
+
+    .section-lead {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      max-width: 620px;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--off-white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-img {
+      position: relative;
+    }
+
+    .about-img img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-img-badge {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--anthracite);
+      color: var(--white);
+      padding: 20px 24px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .about-img-badge strong {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--oak-light);
+      line-height: 1;
+    }
+
+    .about-img-badge span {
+      font-size: 0.75rem;
+      opacity: 0.8;
+      letter-spacing: 0.06em;
+    }
+
+    .about-text h2 { margin-bottom: 20px; }
+
+    .about-text p {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .about-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .about-features li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+
+    .about-features li::before {
+      content: '';
+      display: block;
+      width: 22px;
+      height: 22px;
+      background: var(--oak);
+      border-radius: 50%;
+      flex-shrink: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+      background-size: 13px;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    /* ── WHY US ── */
+    #dlaczego {
+      background: var(--anthracite);
+      color: var(--white);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .why-img img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      border-radius: 12px;
+      opacity: 0.9;
+    }
+
+    .why-text .section-title { color: var(--white); }
+    .why-text .section-lead { color: rgba(255,255,255,0.65); margin-bottom: 44px; }
+
+    .benefits {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .benefit {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .benefit-body h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .benefit-body p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.62);
+      line-height: 1.7;
+    }
+
+    /* ── SERVICES ── */
+    #uslugi {
+      background: var(--white);
+    }
+
+    .services-header {
+      max-width: 1200px;
+      margin: 0 auto 54px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--off-white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .25s, box-shadow .25s;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .service-img {
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .service-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+
+    .service-card:hover .service-img img { transform: scale(1.05); }
+
+    .service-body {
+      padding: 28px 26px 32px;
+    }
+
+    .service-body h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+
+    .service-body ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .service-body ul li {
+      font-size: 0.87rem;
+      color: var(--text-mid);
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .service-body ul li::before {
+      content: '—';
+      color: var(--oak);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ── TIPS ── */
+    #porady {
+      background: var(--off-white);
+    }
+
+    .blog-header {
+      max-width: 1200px;
+      margin: 0 auto 50px;
+      text-align: center;
+    }
+
+    .blog-header .section-lead {
+      margin: 0 auto;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .tip-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 28px 22px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      border-top: 3px solid var(--oak);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .tip-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+    }
+
+    .tip-num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--light-gray);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .tip-card h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .tip-card p {
+      font-size: 0.83rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--anthracite-dark);
+      color: var(--white);
+      padding: 100px 5%;
+    }
+
+    .contact-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .contact-left h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .contact-left h2 span { color: var(--oak-light); }
+
+    .contact-left p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    .contact-area-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(200,149,90,0.15);
+      border: 1px solid rgba(200,149,90,0.35);
+      color: var(--oak-light);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 4px;
+      margin-top: 10px;
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .contact-card-info h4 {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 6px;
+    }
+
+    .contact-card-info strong {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .contact-card-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--oak);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background .2s;
+    }
+
+    .btn-call:hover { background: var(--oak-light); }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #25D366;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background .2s;
+    }
+
+    .btn-wa:hover { background: #20b858; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d141c;
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      padding: 28px 5%;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+    }
+
+    footer a {
+      color: var(--oak);
+      text-decoration: none;
+    }
+
+    /* ── MOBILE NAV OPEN ── */
+    nav.open .nav-links {
+      display: flex;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .about-grid,
+      .why-grid,
+      .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
+
+      .about-img { order: -1; }
+      .why-img { order: -1; }
+      .about-img img, .why-img img { height: 300px; }
+
+      .about-img-badge { bottom: 10px; right: 10px; }
+
+      .tips-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .tips-grid .tip-card:last-child { grid-column: span 2; }
+
+      .services-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      nav { padding: 0 5%; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--anthracite-dark);
+        flex-direction: column;
+        padding: 16px 5% 20px;
+        gap: 0;
+        border-top: 1px solid rgba(255,255,255,0.1);
+      }
+
+      .nav-links li { border-bottom: 1px solid rgba(255,255,255,0.06); }
+      .nav-links a { display: block; padding: 14px 0; font-size: 0.9rem; }
+      .nav-cta { margin-top: 10px; display: inline-block; border: none; }
+
+      .nav-hamburger { display: flex; }
+      nav.open .nav-links { display: flex; }
+
+      /* Lang switcher in mobile – smaller */
+      .lang-switcher { gap: 3px; }
+      .lang-btn { font-size: 0.65rem; padding: 3px 6px; }
+
+      /* Hero */
+      .hero-btns { flex-direction: column; }
+      .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+      .hero-content { padding: 100px 0 40px; }
+
+      section { padding: 60px 5%; }
+      #hero { padding-bottom: 0; }
+
+      /* About badge */
+      .about-img-badge { bottom: 10px; right: 10px; padding: 14px 18px; }
+      .about-img-badge strong { font-size: 1.4rem; }
+      .about-img img, .why-img img { height: 240px; }
+
+      /* Tips */
+      .tips-grid { grid-template-columns: 1fr; }
+      .tips-grid .tip-card:last-child { grid-column: span 1; }
+
+      /* Contact */
+      .contact-card { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .contact-card-actions { width: 100%; display: flex; gap: 10px; }
+      .btn-call, .btn-wa { flex: 1; justify-content: center; padding: 13px 10px; }
+
+      .section-label { font-size: 0.78rem; }
+      .tip-card p { font-size: 0.88rem; }
+    }
+
+    @media (max-width: 400px) {
+      .hero-badge { font-size: 0.65rem; letter-spacing: 0.08em; }
+      .about-img-badge { display: none; }
+      .contact-card-actions { flex-direction: column; }
+      .btn-call, .btn-wa { width: 100%; }
+      .wa-float { width: 50px; height: 50px; bottom: 18px; right: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a class="wa-float" id="waFloat" href="https://wa.me/48505507702?text=Dzie%C5%84%20dobry%2C%20prosz%C4%99%20o%20wycen%C4%99..." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <img src="images/stepniewscy_logo.svg" alt="Stępniewscy – Parkiety i Renowacja">
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" data-i18n="nav.about">O nas</a></li>
+    <li><a href="#dlaczego" data-i18n="nav.why">Dlaczego my</a></li>
+    <li><a href="#uslugi" data-i18n="nav.services">Usługi</a></li>
+    <li><a href="#porady" data-i18n="nav.tips">Porady</a></li>
+    <li><a href="#contact" class="nav-cta" data-i18n="nav.contact">Kontakt</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="pl">PL</button>
+      <button class="lang-btn" data-lang="de">DE</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge" data-i18n="hero.badge">Działamy od 2005 roku · Polska &amp; Niemcy</div>
+    <h1 data-i18n-html="hero.h1">Stępniewscy: Parkiety –<br><span>montaż i przywracanie</span><br>dawnego blasku.</h1>
+    <p data-i18n-html="hero.p">Profesjonalna obsługa podłóg od 2005 roku.<br>Realizacje w Polsce i Niemczech.</p>
+    <div class="hero-btns">
+      <a href="tel:+48505507702" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11 19.79 19.79 0 01.07 2.38 2 2 0 012.03 .2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <span data-i18n="hero.cta1">Zadzwoń i umów bezpłatną wycenę</span>
+      </a>
+      <a href="https://wa.me/48505507702?text=Dzie%C5%84%20dobry%2C%20prosz%C4%99%20o%20wycen%C4%99..." target="_blank" rel="noopener" class="btn-outline" id="heroWaBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span data-i18n="hero.cta2">Napisz na WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img">
+      <img src="images/stepniewscy_konsultacja.webp" alt="Piotr i Paweł Stępniewscy podczas konsultacji z klientem" loading="lazy">
+      <div class="about-img-badge">
+        <strong>2005</strong>
+        <span data-i18n="about.badge">Rok założenia</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <p class="section-label" data-i18n="nav.about">O nas</p>
+      <h2 class="section-title" data-i18n-html="about.title">Piotr i Paweł –<br><span>parkiety i renowacje.</span></h2>
+      <p data-i18n="about.p1">Każde zlecenie przyjmujemy i realizujemy osobiście – od pierwszej konsultacji po ostatni szlif. Żadnych podwykonawców, żadnych niespodzianek.</p>
+      <p data-i18n="about.p2">Wybierając nas, masz pewność, że za efekt końcowy odpowiadają konkretni fachowcy, dla których liczy się rzemieślnicza precyzja i nazwisko, którym sygnują swoją pracę.</p>
+      <ul class="about-features">
+        <li data-i18n="about.li1">Każde zlecenie realizowane osobiście przez właścicieli</li>
+        <li data-i18n="about.li2">Bezpłatna wycena i doradztwo na miejscu</li>
+        <li data-i18n="about.li3">Realizacje w Polsce i Niemczech</li>
+        <li data-i18n="about.li4">Prywatni klienci i firmy – każda skala</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DLACZEGO MY -->
+<section id="dlaczego">
+  <div class="why-grid">
+    <div class="why-text">
+      <p class="section-label" style="color:var(--oak-light)" data-i18n="nav.why">Dlaczego my</p>
+      <h2 class="section-title" data-i18n-html="why.title">Jakość, która mówi<br><span>sama za siebie.</span></h2>
+      <p class="section-lead" data-i18n="why.lead">Inwestujemy w najlepszy sprzęt i własne kompetencje – żebyś Ty mógł inwestować w piękno swojego domu.</p>
+      <div class="benefits">
+        <div class="benefit">
+          <div class="benefit-body">
+            <h4 data-i18n="why.b1.h">Remont bez natarczywego pyłu</h4>
+            <p data-i18n="why.b1.p">Wiemy, że największą obawą przy renowacji jest wszechobecny brud. Dlatego zainwestowaliśmy w profesjonalny park maszynowy z wydajnymi systemami odsysania. Niezależnie od tego, czy szlifujemy stary parkiet, betonową posadzkę, czy ściany – ograniczamy zapylenie do absolutnego minimum.</p>
+          </div>
+        </div>
+        <div class="benefit">
+          <div class="benefit-body">
+            <h4 data-i18n="why.b2.h">Doświadczenie od 2005</h4>
+            <p data-i18n="why.b2.p">Przez blisko dwie dekady pracy w Polsce i Niemczech widzieliśmy już każdą powierzchnię. Nasza wiedza pozwala nam ratować parkiety i schody, które inni spisali na straty.</p>
+          </div>
+        </div>
+        <div class="benefit">
+          <div class="benefit-body">
+            <h4 data-i18n="why.b3.h">Terminowość i sprzęt premium</h4>
+            <p data-i18n="why.b3.p">Szanujemy Twój czas. Ustalony harmonogram jest dla nas święty, a maszyny liderów branży (Lägler) pozwalają nam pracować szybciej i dokładniej.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-img">
+      <img src="images/stepniewscy_szlifowanie.webp" alt="Profesjonalne szlifowanie podłogi maszyną Lägler" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- USŁUGI -->
+<section id="uslugi">
+  <div class="services-header">
+    <p class="section-label" data-i18n="services.label">Zakres usług</p>
+    <h2 class="section-title" data-i18n="services.title">Co dla Ciebie zrobimy?</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-img">
+        <img src="images/stepniewscy_lakier.webp" alt="Lakierowanie parkietu" loading="lazy">
+      </div>
+      <div class="service-body">
+        <h3 data-i18n="s1.h">Parkiety i schody</h3>
+        <ul>
+          <li data-i18n="s1.li1">Montaż nowych podłóg drewnianych</li>
+          <li data-i18n="s1.li2">Pełna renowacja (cyklinowanie, szpachlowanie)</li>
+          <li data-i18n="s1.li3">Lakierowanie i olejowanie</li>
+          <li data-i18n="s1.li4">Odnawianie schodów</li>
+          <li data-i18n="s1.li5">Montaż listew przypodłogowych</li>
+        </ul>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="images/stepniewscy_szlifowanie.webp" alt="Szlifowanie betonu" loading="lazy">
+      </div>
+      <div class="service-body">
+        <h3 data-i18n="s2.h">Beton i posadzki</h3>
+        <ul>
+          <li data-i18n="s2.li1">Profesjonalne szlifowanie betonu</li>
+          <li data-i18n="s2.li2">Wyrównywanie powierzchni</li>
+          <li data-i18n="s2.li3">Przygotowanie podłoży</li>
+          <li data-i18n="s2.li4">Posadzki przemysłowe i mieszkalne</li>
+        </ul>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img">
+        <img src="images/stepniewscy_malowanie.webp" alt="Profesjonalne malowanie ścian" loading="lazy">
+      </div>
+      <div class="service-body">
+        <h3 data-i18n="s3.h">Ściany i malowanie</h3>
+        <ul>
+          <li data-i18n="s3.li1">Mechaniczne szlifowanie ścian</li>
+          <li data-i18n="s3.li2">Malowanie natryskowe – idealnie gładki efekt</li>
+          <li data-i18n="s3.li3">Malowanie tradycyjne wałkiem i pędzlem</li>
+          <li data-i18n="s3.li4">Przygotowanie powierzchni: gruntowanie, szpachlowanie</li>
+          <li data-i18n="s3.li5">Realizacje w mieszkaniach, biurach i halach firmowych</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORADY -->
+<section id="porady">
+  <div class="blog-header">
+    <p class="section-label" data-i18n="tips.label">Porady eksperta</p>
+    <h2 class="section-title" data-i18n-html="tips.title">5 zasad, dzięki którym Twój parkiet<br><span>przetrwa pokolenia</span></h2>
+    <p class="section-lead" data-i18n="tips.lead">Dobra podłoga to inwestycja na dziesiątki lat – o ile wiesz, jak o nią dbać. Oto nasza wiedza z 20 lat pracy.</p>
+  </div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-num">01</div>
+      <h4 data-i18n="t1.h">Pilnuj wilgotności</h4>
+      <p data-i18n="t1.p">Drewno kocha wilgotność 45–60% i temp. ok. 20°C. Zimą używaj nawilżacza – suche powietrze sprawia, że deski pękają i rozstępują się.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">02</div>
+      <h4 data-i18n="t2.h">Woda z umiarem</h4>
+      <p data-i18n="t2.p">Czyść tylko lekko wilgotną, dobrze wyciśniętą mikrofibrą. Nigdy "na mokro" – nadmiar wody penetruje spoiny i niszczy podłoże.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">03</div>
+      <h4 data-i18n="t3.h">Piasek to wróg nr 1</h4>
+      <p data-i18n="t3.p">Ziarna piasku i żwiru działają jak papier ścierny pod stopami. Stosuj solidne wycieraczki przed każdym wejściem do domu.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">04</div>
+      <h4 data-i18n="t4.h">Filc pod meble</h4>
+      <p data-i18n="t4.p">Obowiązkowe podkładki filcowe pod wszystkie krzesła i stoły zapobiegną głębokim rysowaniom przy każdym przesunięciu.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">05</div>
+      <h4 data-i18n="t5.h">Profesjonalna chemia</h4>
+      <p data-i18n="t5.p">Używaj wyłącznie środków dedykowanych do podłóg olejowanych lub lakierowanych. Ogólne detergenty niszczą powłokę ochronną.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <p class="section-label" style="color:var(--oak-light)" data-i18n="nav.contact">Kontakt</p>
+      <h2 data-i18n-html="contact.h2">Od małych pokoi po<br><span>duże hale firmowe.</span></h2>
+      <p data-i18n="contact.p1">Zadzwoń lub wyślij zdjęcia podłogi na WhatsApp – przygotujemy wstępną opinię bez zobowiązań.</p>
+      <p data-i18n="contact.p2">Obsługujemy firmy oraz osoby prywatne, duże i małe projekty.</p>
+      <div class="contact-area-badge" data-i18n="contact.area">Polska &amp; Niemcy</div>
+    </div>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="contact-card-info">
+          <h4>Paweł Stępniewski</h4>
+          <strong>505 507 702</strong>
+        </div>
+        <div class="contact-card-actions">
+          <a href="tel:+48505507702" class="btn-call">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11 19.79 19.79 0 01.07 2.38 2 2 0 012.03.2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <span data-i18n="contact.call">Zadzwoń</span>
+          </a>
+          <a href="https://wa.me/48505507702?text=Dzie%C5%84%20dobry%2C%20prosz%C4%99%20o%20wycen%C4%99..." target="_blank" rel="noopener" class="btn-wa wa-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-info">
+          <h4>Piotr Stępniewski</h4>
+          <strong>505 626 219</strong>
+        </div>
+        <div class="contact-card-actions">
+          <a href="tel:+48505626219" class="btn-call">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11 19.79 19.79 0 01.07 2.38 2 2 0 012.03.2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <span data-i18n="contact.call">Zadzwoń</span>
+          </a>
+          <a href="https://wa.me/48505626219?text=Dzie%C5%84%20dobry%2C%20prosz%C4%99%20o%20wycen%C4%99..." target="_blank" rel="noopener" class="btn-wa wa-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:12px;">
+        <p style="color:rgba(255,255,255,0.45); font-size:0.82rem;">
+          <a href="https://www.stepniewscy.pl" style="color:var(--oak-light); text-decoration:none;">www.stepniewscy.pl</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><span data-i18n="footer.text">© 2025 Stępniewscy – Parkiety, Renowacja, Szlifowanie. Wszelkie prawa zastrzeżone.</span> &nbsp;|&nbsp; <a href="https://www.stepniewscy.pl">www.stepniewscy.pl</a></p>
+</footer>
+
+<script>
+  /* ── TRANSLATIONS ── */
+  const translations = {
+    pl: {
+      'nav.about':    'O nas',
+      'nav.why':      'Dlaczego my',
+      'nav.services': 'Usługi',
+      'nav.tips':     'Porady',
+      'nav.contact':  'Kontakt',
+      'hero.badge':   'Działamy od 2005 roku · Polska & Niemcy',
+      'hero.h1':      'Stępniewscy: Parkiety –<br><span>montaż i przywracanie</span><br>dawnego blasku.',
+      'hero.p':       'Profesjonalna obsługa podłóg od 2005 roku.<br>Realizacje w Polsce i Niemczech.',
+      'hero.cta1':    'Zadzwoń i umów bezpłatną wycenę',
+      'hero.cta2':    'Napisz na WhatsApp',
+      'about.badge':  'Rok założenia',
+      'about.title':  'Piotr i Paweł –<br><span>parkiety i renowacje.</span>',
+      'about.p1':     'Każde zlecenie przyjmujemy i realizujemy osobiście – od pierwszej konsultacji po ostatni szlif. Żadnych podwykonawców, żadnych niespodzianek.',
+      'about.p2':     'Wybierając nas, masz pewność, że za efekt końcowy odpowiadają konkretni fachowcy, dla których liczy się rzemieślnicza precyzja i nazwisko, którym sygnują swoją pracę.',
+      'about.li1':    'Każde zlecenie realizowane osobiście przez właścicieli',
+      'about.li2':    'Bezpłatna wycena i doradztwo na miejscu',
+      'about.li3':    'Realizacje w Polsce i Niemczech',
+      'about.li4':    'Prywatni klienci i firmy – każda skala',
+      'why.title':    'Jakość, która mówi<br><span>sama za siebie.</span>',
+      'why.lead':     'Inwestujemy w najlepszy sprzęt i własne kompetencje – żebyś Ty mógł inwestować w piękno swojego domu.',
+      'why.b1.h':     'Remont bez natarczywego pyłu',
+      'why.b1.p':     'Wiemy, że największą obawą przy renowacji jest wszechobecny brud. Dlatego zainwestowaliśmy w profesjonalny park maszynowy z wydajnymi systemami odsysania. Niezależnie od tego, czy szlifujemy stary parkiet, betonową posadzkę, czy ściany – ograniczamy zapylenie do absolutnego minimum.',
+      'why.b2.h':     'Doświadczenie od 2005',
+      'why.b2.p':     'Przez blisko dwie dekady pracy w Polsce i Niemczech widzieliśmy już każdą powierzchnię. Nasza wiedza pozwala nam ratować parkiety i schody, które inni spisali na straty.',
+      'why.b3.h':     'Terminowość i sprzęt premium',
+      'why.b3.p':     'Szanujemy Twój czas. Ustalony harmonogram jest dla nas święty, a maszyny liderów branży (Lägler) pozwalają nam pracować szybciej i dokładniej.',
+      'services.label': 'Zakres usług',
+      'services.title': 'Co dla Ciebie zrobimy?',
+      's1.h':   'Parkiety i schody',
+      's1.li1': 'Montaż nowych podłóg drewnianych',
+      's1.li2': 'Pełna renowacja (cyklinowanie, szpachlowanie)',
+      's1.li3': 'Lakierowanie i olejowanie',
+      's1.li4': 'Odnawianie schodów',
+      's1.li5': 'Montaż listew przypodłogowych',
+      's2.h':   'Beton i posadzki',
+      's2.li1': 'Profesjonalne szlifowanie betonu',
+      's2.li2': 'Wyrównywanie powierzchni',
+      's2.li3': 'Przygotowanie podłoży',
+      's2.li4': 'Posadzki przemysłowe i mieszkalne',
+      's3.h':   'Ściany i malowanie',
+      's3.li1': 'Mechaniczne szlifowanie ścian',
+      's3.li2': 'Malowanie natryskowe – idealnie gładki efekt',
+      's3.li3': 'Malowanie tradycyjne wałkiem i pędzlem',
+      's3.li4': 'Przygotowanie powierzchni: gruntowanie, szpachlowanie',
+      's3.li5': 'Realizacje w mieszkaniach, biurach i halach firmowych',
+      'tips.label': 'Porady eksperta',
+      'tips.title': '5 zasad, dzięki którym Twój parkiet<br><span>przetrwa pokolenia</span>',
+      'tips.lead':  'Dobra podłoga to inwestycja na dziesiątki lat – o ile wiesz, jak o nią dbać. Oto nasza wiedza z 20 lat pracy.',
+      't1.h': 'Pilnuj wilgotności',
+      't1.p': 'Drewno kocha wilgotność 45–60% i temp. ok. 20°C. Zimą używaj nawilżacza – suche powietrze sprawia, że deski pękają i rozstępują się.',
+      't2.h': 'Woda z umiarem',
+      't2.p': 'Czyść tylko lekko wilgotną, dobrze wyciśniętą mikrofibrą. Nigdy "na mokro" – nadmiar wody penetruje spoiny i niszczy podłoże.',
+      't3.h': 'Piasek to wróg nr 1',
+      't3.p': 'Ziarna piasku i żwiru działają jak papier ścierny pod stopami. Stosuj solidne wycieraczki przed każdym wejściem do domu.',
+      't4.h': 'Filc pod meble',
+      't4.p': 'Obowiązkowe podkładki filcowe pod wszystkie krzesła i stoły zapobiegną głębokim rysowaniom przy każdym przesunięciu.',
+      't5.h': 'Profesjonalna chemia',
+      't5.p': 'Używaj wyłącznie środków dedykowanych do podłóg olejowanych lub lakierowanych. Ogólne detergenty niszczą powłokę ochronną.',
+      'contact.h2':   'Od małych pokoi po<br><span>duże hale firmowe.</span>',
+      'contact.p1':   'Zadzwoń lub wyślij zdjęcia podłogi na WhatsApp – przygotujemy wstępną opinię bez zobowiązań.',
+      'contact.p2':   'Obsługujemy firmy oraz osoby prywatne, duże i małe projekty.',
+      'contact.area': 'Polska & Niemcy',
+      'contact.call': 'Zadzwoń',
+      'footer.text':  '© 2025 Stępniewscy – Parkiety, Renowacja, Szlifowanie. Wszelkie prawa zastrzeżone.',
+      'wa.msg':       'Dzie%C5%84%20dobry%2C%20prosz%C4%99%20o%20wycen%C4%99...',
+      'meta.title':   'Stępniewscy – Parkiety, Renowacja, Szlifowanie | Polska & Niemcy',
+      'meta.desc':    'Profesjonalny montaż i renowacja parkietów, szlifowanie betonu i ścian. Piotr i Paweł Stępniewscy – od 2005 roku w Polsce i Niemczech.',
+    },
+    de: {
+      'nav.about':    'Über uns',
+      'nav.why':      'Warum wir',
+      'nav.services': 'Leistungen',
+      'nav.tips':     'Tipps',
+      'nav.contact':  'Kontakt',
+      'hero.badge':   'Seit 2005 · Polen & Deutschland',
+      'hero.h1':      'Stępniewscy: Parkett –<br><span>Verlegung und</span><br>Restaurierung.',
+      'hero.p':       'Professionelle Bodenbelagsleistungen seit 2005.<br>Referenzen in Polen und Deutschland.',
+      'hero.cta1':    'Anrufen & kostenlosen Kostenvoranschlag',
+      'hero.cta2':    'WhatsApp schreiben',
+      'about.badge':  'Gegründet',
+      'about.title':  'Piotr und Paweł –<br><span>Parkett und Renovierungen.</span>',
+      'about.p1':     'Jeden Auftrag nehmen wir persönlich an und führen ihn durch – von der ersten Beratung bis zum letzten Schliff. Keine Subunternehmer, keine Überraschungen.',
+      'about.p2':     'Wenn Sie uns wählen, können Sie sicher sein, dass für das Endergebnis konkrete Fachleute verantwortlich sind, für die handwerkliche Präzision und ihr Name zählen.',
+      'about.li1':    'Jeder Auftrag persönlich durch die Eigentümer ausgeführt',
+      'about.li2':    'Kostenloser Kostenvoranschlag und Beratung vor Ort',
+      'about.li3':    'Referenzen in Polen und Deutschland',
+      'about.li4':    'Privatkunden und Unternehmen – jede Größenordnung',
+      'why.title':    'Qualität, die für sich<br><span>selbst spricht.</span>',
+      'why.lead':     'Wir investieren in die beste Ausrüstung und unsere eigenen Kompetenzen – damit Sie in die Schönheit Ihres Hauses investieren können.',
+      'why.b1.h':     'Renovierung ohne lästigen Staub',
+      'why.b1.p':     'Wir wissen, dass die größte Sorge bei der Renovierung der allgegenwärtige Schmutz ist. Deshalb haben wir in professionelle Maschinen mit leistungsstarken Absaugsystemen investiert. Egal ob wir altes Parkett, Betonboden oder Wände schleifen – wir reduzieren die Staubentwicklung auf ein absolutes Minimum.',
+      'why.b2.h':     'Erfahrung seit 2005',
+      'why.b2.p':     'In knapp zwei Jahrzehnten Arbeit in Polen und Deutschland haben wir bereits jeden Untergrund gesehen. Unser Wissen ermöglicht es uns, Parkettböden und Treppen zu retten, die andere bereits aufgegeben hatten.',
+      'why.b3.h':     'Pünktlichkeit und Premium-Ausrüstung',
+      'why.b3.p':     'Wir respektieren Ihre Zeit. Der vereinbarte Zeitplan ist für uns heilig, und die Maschinen von Branchenführern (Lägler) ermöglichen es uns, schneller und präziser zu arbeiten.',
+      'services.label': 'Leistungsumfang',
+      'services.title': 'Was wir für Sie tun?',
+      's1.h':   'Parkett und Treppen',
+      's1.li1': 'Verlegung neuer Holzböden',
+      's1.li2': 'Vollständige Renovierung (Schleifen, Spachteln)',
+      's1.li3': 'Lackieren und Ölen',
+      's1.li4': 'Treppenrenovierung',
+      's1.li5': 'Montage von Sockelleisten',
+      's2.h':   'Beton und Böden',
+      's2.li1': 'Professionelles Betonschleifen',
+      's2.li2': 'Oberflächenausgleich',
+      's2.li3': 'Untergrundvorbereitung',
+      's2.li4': 'Industrie- und Wohnungsböden',
+      's3.h':   'Wände und Malerarbeiten',
+      's3.li1': 'Maschinelles Wandschleifen',
+      's3.li2': 'Spritzlackierung – perfekt glatter Effekt',
+      's3.li3': 'Traditionelles Malen mit Rolle und Pinsel',
+      's3.li4': 'Untergrundvorbereitung: Grundieren, Spachteln',
+      's3.li5': 'Ausführungen in Wohnungen, Büros und Firmenhallen',
+      'tips.label': 'Expertenratschläge',
+      'tips.title': '5 Regeln, damit Ihr Parkett<br><span>Generationen überdauert</span>',
+      'tips.lead':  'Ein guter Boden ist eine Investition für Jahrzehnte – wenn Sie wissen, wie man ihn pflegt. Hier ist unser Wissen aus 20 Jahren Arbeit.',
+      't1.h': 'Luftfeuchtigkeit kontrollieren',
+      't1.p': 'Holz liebt eine Luftfeuchtigkeit von 45–60% und eine Temperatur von ca. 20°C. Im Winter einen Luftbefeuchter verwenden – trockene Luft lässt die Dielen reißen.',
+      't2.h': 'Wasser sparsam verwenden',
+      't2.p': 'Nur mit einem leicht feuchten, gut ausgewrungenen Mikrofasertuch reinigen. Nie „nass" wischen – überschüssiges Wasser dringt in die Fugen ein und zerstört den Untergrund.',
+      't3.h': 'Sand ist Feind Nr. 1',
+      't3.p': 'Sand- und Kieselkörner wirken wie Schleifpapier unter den Füßen. Verwenden Sie robuste Fußmatten vor jedem Eingang.',
+      't4.h': 'Filz unter Möbel',
+      't4.p': 'Obligatorische Filzunterlagen unter alle Stühle und Tische verhindern tiefe Kratzer bei jeder Verschiebung.',
+      't5.h': 'Professionelle Pflegemittel',
+      't5.p': 'Verwenden Sie ausschließlich Mittel für geölte oder lackierte Böden. Allgemeine Reinigungsmittel zerstören die Schutzschicht.',
+      'contact.h2':   'Von kleinen Zimmern bis<br><span>zu großen Firmenhallen.</span>',
+      'contact.p1':   'Rufen Sie an oder senden Sie Fotos des Bodens per WhatsApp – wir erstellen eine erste Einschätzung ohne Verpflichtungen.',
+      'contact.p2':   'Wir betreuen Unternehmen und Privatpersonen, große und kleine Projekte.',
+      'contact.area': 'Polen & Deutschland',
+      'contact.call': 'Anrufen',
+      'footer.text':  '© 2025 Stępniewscy – Parkett, Renovierung, Schleifen. Alle Rechte vorbehalten.',
+      'wa.msg':       'Guten%20Tag%2C%20ich%20bitte%20um%20ein%20Angebot...',
+      'meta.title':   'Stępniewscy – Parkett, Renovierung & Schleifen | Polen & Deutschland',
+      'meta.desc':    'Professionelle Parkett-Verlegung und Renovierung, Betonschleifen und Wandarbeiten. Piotr und Paweł Stępniewscy – seit 2005 in Polen und Deutschland.',
+    },
+    en: {
+      'nav.about':    'About us',
+      'nav.why':      'Why us',
+      'nav.services': 'Services',
+      'nav.tips':     'Tips',
+      'nav.contact':  'Contact',
+      'hero.badge':   'Since 2005 · Poland & Germany',
+      'hero.h1':      'Stępniewscy: Floors –<br><span>installation and</span><br>restoration.',
+      'hero.p':       'Professional floor services since 2005.<br>Projects in Poland and Germany.',
+      'hero.cta1':    'Call and arrange a free quote',
+      'hero.cta2':    'Write on WhatsApp',
+      'about.badge':  'Founded',
+      'about.title':  'Piotr & Paweł –<br><span>floors and renovations.</span>',
+      'about.p1':     'We take on and carry out every project personally – from the first consultation to the final finish. No subcontractors, no surprises.',
+      'about.p2':     'By choosing us, you can be sure that the final result is the responsibility of specific craftsmen for whom precision and their name on the work truly matter.',
+      'about.li1':    'Every project carried out personally by the owners',
+      'about.li2':    'Free quote and on-site consultation',
+      'about.li3':    'Projects in Poland and Germany',
+      'about.li4':    'Private clients and businesses – any scale',
+      'why.title':    'Quality that speaks<br><span>for itself.</span>',
+      'why.lead':     'We invest in the best equipment and our own expertise – so you can invest in the beauty of your home.',
+      'why.b1.h':     'Renovation without intrusive dust',
+      'why.b1.p':     'We know that the biggest concern during renovation is the ever-present mess. That\'s why we\'ve invested in professional machinery with efficient dust extraction systems. Whether sanding old parquet, concrete floors or walls – we keep dust to an absolute minimum.',
+      'why.b2.h':     'Experience since 2005',
+      'why.b2.p':     'In nearly two decades of work in Poland and Germany, we\'ve seen every kind of surface. Our expertise allows us to restore floors and stairs that others have written off.',
+      'why.b3.h':     'Punctuality and premium equipment',
+      'why.b3.p':     'We respect your time. The agreed schedule is sacred to us, and machines from industry leaders (Lägler) allow us to work faster and more accurately.',
+      'services.label': 'Our services',
+      'services.title': 'What we can do for you?',
+      's1.h':   'Parquet & stairs',
+      's1.li1': 'Installation of new wooden floors',
+      's1.li2': 'Full renovation (sanding, filling)',
+      's1.li3': 'Lacquering and oiling',
+      's1.li4': 'Stair restoration',
+      's1.li5': 'Skirting board installation',
+      's2.h':   'Concrete & floors',
+      's2.li1': 'Professional concrete grinding',
+      's2.li2': 'Surface levelling',
+      's2.li3': 'Subfloor preparation',
+      's2.li4': 'Industrial and residential floors',
+      's3.h':   'Walls & painting',
+      's3.li1': 'Mechanical wall sanding',
+      's3.li2': 'Spray painting – perfectly smooth finish',
+      's3.li3': 'Traditional painting with roller and brush',
+      's3.li4': 'Surface preparation: priming, filling',
+      's3.li5': 'Projects in apartments, offices and industrial halls',
+      'tips.label': 'Expert tips',
+      'tips.title': '5 rules to make your floor<br><span>last for generations</span>',
+      'tips.lead':  'A good floor is an investment for decades – as long as you know how to care for it. Here is our knowledge from 20 years of work.',
+      't1.h': 'Control humidity',
+      't1.p': 'Wood loves humidity of 45–60% and a temperature of around 20°C. Use a humidifier in winter – dry air causes boards to crack and separate.',
+      't2.h': 'Water in moderation',
+      't2.p': 'Clean only with a slightly damp, well-wrung microfibre cloth. Never mop \'wet\' – excess water penetrates joints and destroys the subfloor.',
+      't3.h': 'Sand is enemy no. 1',
+      't3.p': 'Sand and gravel grains act like sandpaper underfoot. Use sturdy doormats at every entrance to your home.',
+      't4.h': 'Felt pads under furniture',
+      't4.p': 'Mandatory felt pads under all chairs and tables will prevent deep scratches every time they are moved.',
+      't5.h': 'Professional cleaning products',
+      't5.p': 'Use only products dedicated to oiled or lacquered floors. General detergents destroy the protective coating.',
+      'contact.h2':   'From small rooms to<br><span>large commercial halls.</span>',
+      'contact.p1':   'Call or send photos of your floor on WhatsApp – we will prepare a preliminary assessment free of charge.',
+      'contact.p2':   'We serve businesses and private individuals, large and small projects.',
+      'contact.area': 'Poland & Germany',
+      'contact.call': 'Call',
+      'footer.text':  '© 2025 Stępniewscy – Parquet, Renovation, Grinding. All rights reserved.',
+      'wa.msg':       'Hello%2C%20I%20would%20like%20to%20request%20a%20quote...',
+      'meta.title':   'Stępniewscy – Parquet Floors, Renovation & Grinding | Poland & Germany',
+      'meta.desc':    'Professional parquet installation and renovation, concrete grinding and wall painting. Piotr & Paweł Stępniewscy – since 2005 in Poland and Germany.',
+    }
+  };
+
+  /* ── I18N ENGINE ── */
+  let currentLang = localStorage.getItem('lang') || 'pl';
+
+  function applyLang(lang) {
+    const t = translations[lang];
+    if (!t) return;
+    currentLang = lang;
+    localStorage.setItem('lang', lang);
+
+    // Update html lang attribute
+    document.documentElement.lang = lang;
+
+    // Update meta title & description
+    document.title = t['meta.title'];
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', t['meta.desc']);
+
+    // Translate textContent
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) el.textContent = t[key];
+    });
+
+    // Translate innerHTML (for elements with <br> and <span>)
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.getAttribute('data-i18n-html');
+      if (t[key] !== undefined) el.innerHTML = t[key];
+    });
+
+    // Update WhatsApp links with localised message
+    const waMsg = t['wa.msg'];
+    document.querySelectorAll('.wa-link').forEach(el => {
+      const base = el.href.split('?')[0];
+      el.href = base + '?text=' + waMsg;
+    });
+    const heroWa = document.getElementById('heroWaBtn');
+    if (heroWa) {
+      const base = heroWa.href.split('?')[0];
+      heroWa.href = base + '?text=' + waMsg;
+    }
+    const waFloat = document.getElementById('waFloat');
+    if (waFloat) {
+      const base = waFloat.href.split('?')[0];
+      waFloat.href = base + '?text=' + waMsg;
+    }
+
+    // Update active button
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+  }
+
+  // Language switcher clicks
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+  });
+
+  // Apply on load
+  applyLang(currentLang);
+
+  /* ── STICKY NAV ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* ── MOBILE HAMBURGER ── */
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    const open = navbar.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open);
+  });
+
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navbar.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ── SCROLL REVEAL ── */
+  const revealEls = document.querySelectorAll('.service-card, .tip-card, .benefit, .contact-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = e.target.style.transform.replace('translateY(30px)', 'translateY(0)');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealEls.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform += ' translateY(30px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
